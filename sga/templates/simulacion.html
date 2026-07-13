@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 20px; }
+        .terminal { border: 1px solid #333; padding: 20px; height: 400px; overflow-y: scroll; background: #050505; }
+        .error { color: #f00; }
+        .success { color: #0f0; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h1>[!] INICIANDO ANÁLISIS DE VULNERABILIDAD</h1>
+    <p>Target: SGA-Local | User: {{ usuario }}</p>
+    <div class="terminal" id="terminal"></div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        
+        // Usamos los valores que vienen desde Flask
+        const user = "{{ usuario }}";
+        const pass = "{{ clave }}";
+
+        const logs = [
+            "Conectando a puerto 80...",
+            "Validando cabeceras HTTP...",
+            "Iniciando diccionario de ataques...",
+            "Probando: admin / 123456... <span class='error'>[FALLIDO]</span>",
+            "Probando: admin / password... <span class='error'>[FALLIDO]</span>",
+            "Probando: admin / guest123... <span class='error'>[FALLIDO]</span>",
+            "Analizando credenciales de sesión...",
+            // Aquí inyectamos el resultado real
+            `Probando: ${user} / ${pass}... <span class='success'>[APROBADO]</span>`,
+            "<span class='success'>[!!!] ACCESO CONCEDIDO: Credenciales validadas [!!!]</span>"
+        ];
+
+        let i = 0;
+        function escribir() {
+            if (i < logs.length) {
+                terminal.innerHTML += `<div>> ${logs[i]}</div>`;
+                terminal.scrollTop = terminal.scrollHeight;
+                i++;
+                // Hacemos un poco más lento el paso final para dar suspenso
+                setTimeout(escribir, i === logs.length - 1 ? 1500 : 800);
+            }
+        }
+        window.onload = escribir;
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrada al SGA modificacion</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+    <div class="overlay"></div>
+
+
+    <div class="login-container">
+
+
+        <div class="login-box">
+
+
+            <h2>Entrada al SGA</h2>
+
+
+            <!-- FORMULARIO CONECTADO A PYTHON -->
+
+            <form action="/login" method="POST">
+
+
+                <label>Usuario</label>
+
+                <input 
+                type="text"
+                name="usuario"
+                required>
+
+
+                <label>Clave</label>
+
+                <input 
+                type="password"
+                name="clave"
+                required>
+
+
+                <button 
+                class="btn-login"
+                type="submit">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    Entrar
+
+                </button>
+
+
+            </form>
+
+
+            <div class="links">
+
+
+                <p>
+
+                    En caso de olvido de usuario o clave,
+
+                    <a href="#">
+                        consultar aquí
+                    </a>.
+
+                </p>
+
+
+
+                <p>
+
+                    En caso de problemas, contactar al
+
+                    <a href="#">
+                        administrador
+                    </a>.
+
+                </p>
+
+
+            </div>
+
+
+
+            <button class="microsoft-btn">
+
+
+                <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+                alt="Microsoft">
+
+
+                Sign in with Microsoft
+
+
+            </button>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+</body>
+
+</html>

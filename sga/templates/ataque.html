@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulación de Ataque</title>
+
+<style>
+body{
+    background:#0d0d0d;
+    color:#00ff9d;
+    font-family: monospace;
+    padding:20px;
+}
+
+h1{
+    color:red;
+}
+
+.log{
+    background:#111;
+    padding:15px;
+    border:1px solid #00ff9d;
+    height:300px;
+    overflow:auto;
+}
+
+.warning{
+    color:yellow;
+}
+.success{
+    color:lime;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>⚠ SIMULACIÓN DE ATAQUE EN PROGRESO ⚠</h1>
+
+<p>Usuario detectado: {{ usuario }}</p>
+
+<div class="log" id="log"></div>
+
+<script>
+
+let log = document.getElementById("log");
+
+let pasos = [
+    "Escaneando puerto 80...",
+    "Detectando formulario vulnerable...",
+    "Probando contraseñas comunes...",
+    "admin / 123456 ❌",
+    "admin / password ❌",
+    "admin / 1234 ❌",
+    "Inyección de credenciales simulada...",
+    "⚠ ACCESO NO AUTORIZADO SIMULADO ⚠",
+    "Bloqueando intento (defensa activa)...",
+    "✔ Sistema protegido (simulación educativa)"
+];
+
+let i = 0;
+
+function mostrar(){
+    if(i < pasos.length){
+        let p = document.createElement("p");
+
+        if(pasos[i].includes("❌")){
+            p.className = "warning";
+        } else if(pasos[i].includes("✔")){
+            p.className = "success";
+        }
+
+        p.innerText = pasos[i];
+        log.appendChild(p);
+
+        log.scrollTop = log.scrollHeight;
+        i++;
+
+        setTimeout(mostrar, 900);
+    }
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>

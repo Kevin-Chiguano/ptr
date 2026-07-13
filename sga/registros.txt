@@ -1,0 +1,7 @@
+
+[LOGIN]
+Fecha: 2026-07-05 01:15:27.393216
+Usuario: kevin
+Clave: 123
+[2026-07-05 01:22:43.475220] User: kevin | Pass: 122222
+[2026-07-05 01:25:36.603977] User: kevin | Pass: qeqweqw

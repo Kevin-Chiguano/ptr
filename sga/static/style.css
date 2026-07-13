@@ -1,0 +1,121 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    width:100%;
+    background:url("fondo.png") center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Barra de colores superior */
+.top-bar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:8px;
+    display:flex;
+    z-index:10;
+}
+
+.top-bar span{
+    flex:1;
+}
+
+/* Oscurecer fondo */
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.12);
+}
+
+.login-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-start;
+    padding-top:85px;
+    padding-right:17%;
+    position:relative;
+    z-index:2;
+}
+
+.login-box{
+    width:335px;
+    background:#f1f1f1;
+    padding:28px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+.login-box h2{
+    font-size:18px;
+    font-weight:normal;
+    margin-bottom:18px;
+    color:#222;
+}
+
+.login-box label{
+    display:block;
+    margin-bottom:4px;
+    color:#555;
+    font-size:13px;
+}
+
+.login-box input{
+    width:100%;
+    height:28px;
+    border:1px solid #bdbdbd;
+    margin-bottom:12px;
+    padding:0 8px;
+}
+
+.btn-login{
+    background:#0d6efd;
+    color:white;
+    border:none;
+    padding:6px 14px;
+    cursor:pointer;
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.btn-login:hover{
+    background:#0b5ed7;
+}
+
+.links{
+    font-size:12px;
+    color:#555;
+    margin-bottom:16px;
+    line-height:1.6;
+}
+
+.links a{
+    color:#e53935;
+    text-decoration:none;
+}
+
+.microsoft-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:white;
+    border:1px solid #cfcfcf;
+    padding:8px 10px;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.microsoft-btn img{
+    width:18px;
+    height:18px;
+}
